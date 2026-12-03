@@ -3,7 +3,9 @@
 <beometa>
                 <!-- v15 with all 8 filter banks double precision (EQGenFilterDPS300Alg), 192 kHz core; built 2026-11-12 from HiFiBerry dsp-addon-v15 -->
                 <metadata type="sampleRate">192000</metadata>
-                <metadata type="profileName">DSP add-on</metadata>
+                <metadata type="profileName">DSP add-on DP192 (192 kHz)</metadata>
+                <metadata type="author">cxfxcxcb</metadata>
+                <metadata type="authorURL">https://github.com/xc0f0c0bx</metadata>
                 <metadata type="profileVersion">15</metadata>
                 <metadata type="programID">dsp-addon</metadata>
                 <metadata type="modelName" modelID="dsp-addon">DSP add-on</metadata>

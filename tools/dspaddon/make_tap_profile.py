@@ -30,6 +30,7 @@ TAP = {0xF102: (0x0000, 0x0003, 'ASRC_INPUT2'),
        0xF195: (0x003B, 0x0000, 'SOUT_SOURCE21'),
        0xF21C: (0x0040, 0x6C40, 'SERIAL_BYTE_7_0')}
 INSERT_AFTER = {'ASRC_INPUT2': 'ASRC_INPUT1', 'ASRC_OUT_RATE2': 'ASRC_OUT_RATE1'}
+NAME_SUFFIX = ' + S/PDIF capture'
 
 
 def image_from_xml(x):
@@ -105,6 +106,15 @@ def patch_xml(x, new_img, revert):
         x = x.replace(f'                {note}\n', '')
     elif note not in x:
         x = x.replace('<beometa>\n', f'<beometa>\n                {note}\n', 1)
+    # the capture profile has the same program checksum as its source, so it gets its own name in the web UI
+    def rename(m):
+        name = m.group(2)
+        if revert:
+            name = name[:-len(NAME_SUFFIX)] if name.endswith(NAME_SUFFIX) else name
+        elif not name.endswith(NAME_SUFFIX):
+            name += NAME_SUFFIX
+        return m.group(1) + name + m.group(3)
+    x = re.sub(r'(<metadata type="profileName">)([^<]*)(</metadata>)', rename, x, count=1)
     return x
 
 

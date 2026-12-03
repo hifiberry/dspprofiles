@@ -21,7 +21,9 @@ room-correction PEQ came out level-dependent or flat. Double precision fixes tha
 - Load: 781 cycles = 51 % at 192 kHz (v15 single precision at 192 kHz: 777).
 - Every DM0 parameter address is **+4** compared with v15 (enableSPDIF 4750 → 4754, volumeLimitPi 37 → 41,
   volumeControl 57 → 61, IIR_A 375 → 379, …). The profile metadata lists the new addresses.
-  Settings stored for v15 must be moved to the new addresses (and delays scaled ×2 for 96 → 192 kHz).
+  Stored settings are keyed by the program checksum, so settings saved for v15 are not applied to DP192.
+- Profile name "DSP add-on DP192 (192 kHz)"; the capture variant adds " + S/PDIF capture". Both are community
+  profiles (`author` / `authorURL` metadata), not made by HiFiBerry.
 - Coefficients keep the 5-word 8.24 format.
 - No `checksum_sha1` yet: `tools/enrich-checksums.py` needs a live DSP.
 - Running on a DSP add-on (Raspberry Pi 4, Amp100) since 2026-11-12.
