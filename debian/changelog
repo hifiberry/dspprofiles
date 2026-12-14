@@ -1,3 +1,17 @@
+hifiberry-dspprofiles (1.3.0) unstable; urgency=medium
+
+  * Add dsp-addon-192-15dp.xml: the DSP add-on program v15 with
+    double-precision filter banks and a 192 kHz core ("DP192"). At 192 kHz
+    single-precision biquads cannot realize low-frequency filters. It is a
+    community profile, shown with its author in the web interface (#5,
+    xc0f0c0bx).
+  * Add dsp-addon-192-15dp-spdifcapture.xml, the same program with the
+    S/PDIF input sent to the Pi for recording. Not installed: it needs a
+    capture-enabled amp100 overlay (#5).
+  * Add tools/dspaddon/, which regenerates both from the v15 project (#5).
+
+ -- HiFiBerry <support@hifiberry.com>  Mon, 14 Dec 2026 10:52:00 +0100
+
 hifiberry-dspprofiles (1.2.0) unstable; urgency=medium
 
   * Ship ten speaker presets in /usr/share/hifiberry/speaker-presets:
