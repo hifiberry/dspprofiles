@@ -7,6 +7,7 @@ This package contains DSP audio profiles for HiFiBerry sound cards.
 - `beocreate-universal-11.xml` - Beocreate Universal profile
 - `dacdsp-15.xml` - DAC+DSP profile
 - `dsp-addon-96-14.xml` - DSP Add-on profile
+- `dsp-addon-192-15dp.xml` - DSP Add-on v15, double-precision filters at 192 kHz (see `dspaddon/index.md`)
 
 ## Building the Package
 
@@ -43,7 +44,8 @@ The files will be installed to:
 /usr/share/hifiberry/dspprofiles/
 ├── beocreate-universal-11.xml
 ├── dacdsp-15.xml
-└── dsp-addon-96-14.xml
+├── dsp-addon-96-14.xml
+└── dsp-addon-192-15dp.xml
 ```
 
 ## Clean Up
